@@ -3,7 +3,7 @@ import { renderErrorPage } from '#common/templates/error-page.js';
 import { renderLayout } from '#common/templates/layout.js';
 import { setSiteConfig } from '#core/common/lib/site-config.js';
 import { createRenderPage } from '#core/common/templates/page.js';
-import { createHttpServer } from '#core/server/lib/http-server.js';
+import { createHostApp } from '#core/server/lib/create-host-app.js';
 import { renderInlinePageAssets } from '#server/lib/page.js';
 import { routes } from '#server/routes/index.js';
 
@@ -15,15 +15,9 @@ const renderPage = createRenderPage({
 	renderPageAssetsFn: renderInlinePageAssets,
 });
 
-/** @type {(options?: CreateAppOptions) => import('node:http').Server} */
-function createApp({ isQuiet = false, middleware, port } = {}) {
-	return createHttpServer({
-		isQuiet,
-		middleware,
-		port,
-		renderErrorPage,
-		renderPage,
-	});
-}
+const { closeApp, createApp, getAppHost, waitForApp } = createHostApp({
+	renderErrorPage,
+	renderPage,
+});
 
-export { createApp, renderPage };
+export { closeApp, createApp, getAppHost, renderPage, waitForApp };

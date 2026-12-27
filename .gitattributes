@@ -1,0 +1,23 @@
+# Нормализация окончаний строк: в индексе и в checkout — LF.
+# Правило живёт здесь, а не в локальном core.autocrlf (он остаётся false),
+# чтобы не зависеть от конфига конкретной машины.
+* text=auto eol=lf
+
+# Не текстовое: окончания не трогаем вовсе.
+*.avif binary
+*.db binary
+*.eot binary
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.png binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+
+# win32-скрипты, если появятся: им нужен CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf

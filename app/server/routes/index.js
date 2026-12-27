@@ -9,9 +9,9 @@ const notFoundRoute = {
 			page: {
 				description: 'Страница ошибок.',
 				heading: 'Ошибка 404',
-				pageTemplate: renderErrorPage(404, 'Страница не найдена.'),
+				pageTemplate: renderErrorPage(404, 'Страница не найдена.'),
 				pathname: '/404.html',
-				title: 'Страница не найдена',
+				title: 'Страница не найдена',
 			},
 			statusCode: 404,
 		};

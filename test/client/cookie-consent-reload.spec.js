@@ -1,14 +1,14 @@
-// @ts-nocheck
 import '#common/configure-site.js';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { afterEach, beforeEach, describe, test } from 'node:test';
-import { Window } from 'happy-dom';
-import { initCookieConsent } from '#core/client/lib/init-cookie-consent.js';
+import { initCookieConsent } from '#core/client/lib/cookie-consent/init.js';
 import {
 	COOKIE_CONSENT_COOKIE_NAME,
 	COOKIE_CONSENT_VALUE_ACCEPTED,
 	COOKIE_CONSENT_VALUE_REJECTED,
-} from '#core/common/lib/cookie-consent-constants.js';
+} from '#core/common/constants/cookie-consent.js';
+import { setupDomFixture, teardownDomFixture } from '#core/test-helpers/dom-fixture.js';
 import { renderPage } from '#server/lib/app.js';
 
 /** @type {(html: string) => string} */
@@ -22,30 +22,28 @@ function extractCookieConsentMarkup(html) {
 	return html.slice(start, scriptEnd + '</script>'.length);
 }
 
-/** @type {(markup: string) => void} */
-function runRevealScript(markup) {
-	const scriptMatch = markup.match(/<script>([\s\S]*?)<\/script>/);
-	assert.ok(scriptMatch, 'reveal script missing');
+/** @type {(markup: string) => Promise<void>} */
+async function runRevealScript(markup) {
+	// reveal-скрипт на странице внешний — берём источник из сборки `public/cookie-consent.js`
+	assert.match(markup, /<script src="\/cookie-consent\.js/);
 
-	new Function(scriptMatch[1])();
+	const source = await readFile(new URL('../../public/cookie-consent.js', import.meta.url), 'utf8');
+
+	new Function(source)();
 }
 
 describe('Client/cookie-consent-reload', () => {
 	beforeEach(() => {
-		const window = new Window({
+		// reveal-скрипт читает <script src="…"> из разметки, но грузить его не нужно
+		setupDomFixture({
 			settings: {
 				disableJavaScriptFileLoading: true,
 				handleDisabledFileLoadingAsSuccess: true,
 			},
 		});
-		globalThis.window = window;
-		globalThis.document = window.document;
 	});
 
-	afterEach(() => {
-		delete globalThis.window;
-		delete globalThis.document;
-	});
+	afterEach(teardownDomFixture);
 
 	test('repeat visit: reveal и initCookieConsent оставляют баннер скрытым при accepted', async () => {
 		const html = await renderPage({ pageTemplate: '', pathname: '/' });
@@ -58,7 +56,7 @@ describe('Client/cookie-consent-reload', () => {
 			writable: true,
 		});
 
-		runRevealScript(markup);
+		await runRevealScript(markup);
 		assert.ok(document.querySelector('.cookie-consent')?.hasAttribute('hidden'));
 
 		initCookieConsent();
@@ -78,7 +76,7 @@ describe('Client/cookie-consent-reload', () => {
 			writable: true,
 		});
 
-		runRevealScript(markup);
+		await runRevealScript(markup);
 		initCookieConsent();
 
 		assert.ok(document.querySelector('.cookie-consent')?.hasAttribute('hidden'));

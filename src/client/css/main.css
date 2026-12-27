@@ -1,8 +1,9 @@
+@import url("common/global.core.css");
 @import url("common/global.css");
-@import url("common/helpers.css");
 
 @import url("blocks/button.css");
 @import url("blocks/card.css");
+@import url("blocks/content.core.css");
 @import url("blocks/cookie-consent.core.css");
 @import url("blocks/rules.css");
 @import url("blocks/table.css");

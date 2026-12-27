@@ -1,15 +1,21 @@
+# Эталон site-core — config/gitignore.host.example; host-only — в конце по алфавиту.
+
 **/*.core.css
 **/*.generated.css
 *cache*
 *tmp*
 .DS_Store
-.cursor/rules/site-core
 .editorconfig
 .env
 .vscode/*
 Thumbs.db
+agents/site-core
+app/__
 bundles
+logs
 node_modules
 public/**/*.html
 public/*.xml
+public/cookie-consent.js
+public/sw.js
 tmp

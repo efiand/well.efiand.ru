@@ -6,11 +6,11 @@
 	padding: 0;
 	overflow: hidden;
 	color: transparent;
+	user-select: none;
+	outline: none;
 	background-color: var(--color-white);
 	border: none;
 	border-radius: 1vmin;
-	outline: none;
-	user-select: none;
 }
 
 .card--empty {
@@ -19,6 +19,7 @@
 }
 
 .card--reload {
+	cursor: pointer;
 	background-color: transparent;
 	background-image: radial-gradient(
 		circle,
@@ -28,7 +29,6 @@
 		transparent 31%
 	);
 	border: 0.25vmin solid var(--color-white);
-	cursor: pointer;
 	opacity: 0.1;
 	transition: opacity 0.3s ease-in-out;
 }
@@ -141,6 +141,7 @@
 .card--menu {
 	left: 86%;
 	padding: 2%;
+	cursor: pointer;
 	background-color: transparent;
 	background-image: linear-gradient(
 		transparent 33.33333%,
@@ -158,7 +159,6 @@
 	);
 	background-clip: content-box;
 	border: 0.25vmin solid var(--color-white);
-	cursor: pointer;
 	opacity: 0.1;
 	transition: var(--transition);
 	transition-property: opacity;
@@ -173,12 +173,12 @@
 }
 
 .card--acceptable::after {
-	content: "";
 	position: absolute;
 	top: 0;
 	right: 0;
 	bottom: 0;
 	left: 0;
+	content: "";
 	box-shadow: inset 0 0 200px #0f03;
 }
 
@@ -202,8 +202,8 @@
 	width: 1.75vmin;
 	height: 3vmin;
 	font-size: 1.5vmin;
-	text-align: center;
 	color: var(--color-black);
+	text-align: center;
 	pointer-events: none;
 }
 
@@ -214,7 +214,7 @@
 
 .card__corner--diamonds,
 .card__corner--hearts {
-	color: #c42b16;
+	color: var(--color-red);
 }
 
 .card__icon {
@@ -227,22 +227,23 @@
 }
 
 .card--shirt {
+	cursor: pointer;
 	background-color: var(--color-white);
 	background-image:
 		repeating-linear-gradient(
 			to right bottom,
 			transparent 0,
 			transparent 9%,
-			#096312 10%,
-			#096312 11%,
+			var(--color-green) 10%,
+			var(--color-green) 11%,
 			transparent 12%,
 			transparent 14%,
-			#096312 14%,
-			#096312 17%,
+			var(--color-green) 14%,
+			var(--color-green) 17%,
 			transparent 18%,
 			transparent 20%,
-			#096312 21%,
-			#096312 22%,
+			var(--color-green) 21%,
+			var(--color-green) 22%,
 			transparent 23%,
 			transparent 32%
 		),
@@ -250,21 +251,20 @@
 			to left bottom,
 			transparent 0,
 			transparent 9%,
-			#c42b16 10%,
-			#c42b16 11%,
+			var(--color-red) 10%,
+			var(--color-red) 11%,
 			transparent 12%,
 			transparent 14%,
-			#c42b16 14%,
-			#c42b16 17%,
+			var(--color-red) 14%,
+			var(--color-red) 17%,
 			transparent 18%,
 			transparent 20%,
-			#c42b16 21%,
-			#c42b16 22%,
+			var(--color-red) 21%,
+			var(--color-red) 22%,
 			transparent 23%,
 			transparent 32%
 		);
 	border: 0.125vmin solid var(--color-white);
-	cursor: pointer;
 }
 
 .card--shirt .card__corner,

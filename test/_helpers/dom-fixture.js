@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { RULES_TEMPLATE } from '#common/templates/rules.js';
 import { TABLE_TEMPLATE } from '#common/templates/table.js';
 import { setupDomFixture as setupCoreDomFixture, teardownDomFixture } from '#core/test-helpers/dom-fixture.js';
@@ -30,7 +29,7 @@ async function loadClientModules() {
 	return { deckComponents, state };
 }
 
-/** @type {(options?: { url?: string }) => import('happy-dom').Window} */
+/** @type {(options?: DomFixtureOptions) => Window & typeof globalThis} */
 function setupDomFixture(options = {}) {
 	return setupCoreDomFixture({
 		...options,

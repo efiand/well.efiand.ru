@@ -3,6 +3,7 @@ import { getDropCoords } from '#client/modules/functions/get-drop-coords.js';
 import { onReload } from '#client/modules/functions/on-reload.js';
 import { closeRules, onRestart } from '#client/modules/functions/on-restart.js';
 import { onRulesOpen } from '#client/modules/functions/on-rules-open.js';
+import { revealRulesOnHash } from '#client/modules/functions/reveal-rules-on-hash.js';
 import {
 	closeButtonElement,
 	deckComponents,
@@ -23,9 +24,11 @@ for (let index = 0; index < suitKeys.length; index++) {
 }
 
 window.addEventListener('resize', getDropCoords);
+window.addEventListener('hashchange', revealRulesOnHash);
 rulesOpenerElement.addEventListener('click', onRulesOpen);
 reloadButtonElement.addEventListener('click', onReload);
 restartButtonElement.addEventListener('click', onRestart);
 closeButtonElement.addEventListener('click', closeRules);
 
+revealRulesOnHash();
 getDropCoords();

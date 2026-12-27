@@ -38,8 +38,7 @@ export function onDragDrop(event) {
 
 	const cardElement = /** @type {HTMLElement} */ (event.currentTarget);
 
-	// @ts-expect-error
-	const startCoordsBase = event.changedTouches?.[0] || event;
+	const startCoordsBase = event instanceof TouchEvent ? event.changedTouches[0] : event;
 	const startCoords = new Coords(startCoordsBase.clientX, startCoordsBase.clientY);
 
 	const [dataCardType, dataCardIndex] = /** @type {string} */ (cardElement.getAttribute('data-card')).split('-');
@@ -61,8 +60,7 @@ export function onDragDrop(event) {
 	cardElement.classList.add('card--pulled');
 
 	// Добавление обработчиков перемещения мышью либо тачем
-	//@ts-expect-error
-	if (event.changedTouches?.[0]) {
+	if (event instanceof TouchEvent && event.changedTouches.length > 0) {
 		document.addEventListener('touchmove', onMove, { passive: false });
 		document.addEventListener('touchend', onUp, { passive: false });
 	} else {
@@ -74,8 +72,7 @@ export function onDragDrop(event) {
 	function onMove(moveEvent) {
 		moveEvent.preventDefault();
 
-		// @ts-expect-error
-		const coordBase = moveEvent.changedTouches?.[0] || moveEvent;
+		const coordBase = moveEvent instanceof TouchEvent ? moveEvent.changedTouches[0] : moveEvent;
 		const { clientX, clientY } = coordBase;
 
 		isAccepted = false;

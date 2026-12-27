@@ -36,11 +36,15 @@ describe('Server/Page', () => {
 		assert.match(html, /href="\/#privacy"/);
 		assert.match(html, /data-cookie-consent-accept/);
 		assert.match(html, /data-cookie-consent-reject/);
-		assert.match(html, /hasSiteCoreConsentCookie/);
 
 		const bannerIndex = html.indexOf('<div class="cookie-consent"');
-		const scriptIndex = html.indexOf('<script>', bannerIndex);
+		const scriptIndex = html.indexOf('<script src="/cookie-consent.js', bannerIndex);
 		assert.ok(bannerIndex > -1 && scriptIndex > bannerIndex, 'banner идёт перед reveal-скриптом');
+
+		// reveal-скрипт — внешний файл сборки, в html остаётся только ссылка на него
+		const revealSource = await readFile(new URL('../../public/cookie-consent.js', import.meta.url), 'utf8');
+
+		assert.match(revealSource, /hasSiteCoreConsentCookie/);
 	});
 
 	test('Production inline bundle includes cookie consent client logic', async () => {

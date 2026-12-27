@@ -6,11 +6,11 @@ setSiteConfig({
 	cookieConsent: {
 		privacyHref: '/#privacy',
 	},
-	privacyRevisionDate: '2026-05-19',
-	projectDescription: 'Карточная игра для настольных и мобильных браузеров',
+	privacyRevisionDate: '2026-07-06',
+	projectDescription: 'Карточная игра для настольных и мобильных браузеров',
 	projectTitle: 'Пасьянс «Колодец»',
 	version: {
-		CSS: 2,
+		CSS: 3,
 		JS: 2,
 	},
 	yandexMetrikaId: 99938263,

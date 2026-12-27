@@ -1,6 +1,6 @@
 {
 	"dependencies": {
-		"site-core": "github:efiand/site-core#1.5.4"
+		"site-core": "github:efiand/site-core#1.14.1"
 	},
 	"imports": {
 		"#client/*": "./src/client/*",
@@ -13,7 +13,7 @@
 		"#server/*": "./app/server/*"
 	},
 	"pre-commit": [
-		"lint-format",
+		"lint:fix",
 		"test"
 	],
 	"private": true,
@@ -21,7 +21,7 @@
 		"build": "site-core-build",
 		"dev": "site-core-dev",
 		"lint": "site-core-lint",
-		"lint-format": "site-core-lint --write",
+		"lint:fix": "site-core-lint --write",
 		"postinstall": "site-core-postinstall",
 		"preview": "site-core-dev --preview",
 		"test": "npm run build && site-core-run node --import site-core/tools/register-vendors.js --test --test-isolation=process \"test/**/*.spec.js\"",

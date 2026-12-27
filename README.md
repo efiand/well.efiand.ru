@@ -21,12 +21,12 @@ npm test
 
 Push в `main`: lint + test; deploy на GitHub Pages по умолчанию после зелёного CI.
 
-| Маркер в commit message | CI | Deploy |
-| ----------------------- | -- | ------ |
-| *(нет)* | ✅ | ✅ |
-| `[no-deploy]` | ✅ | ❌ |
-| `[WIP]` | ✅ | ❌ |
-| `[skip` (`[skip ci]` …) | ❌ | ❌ |
+| Маркер в commit message | CI  | Deploy |
+| ----------------------- | --- | ------ |
+| _(нет)_                 | ✅  | ✅     |
+| `[no-deploy]`           | ✅  | ❌     |
+| `[WIP]`                 | ✅  | ❌     |
+| `[skip` (`[skip ci]` …) | ❌  | ❌     |
 
 См. [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 

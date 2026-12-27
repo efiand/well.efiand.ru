@@ -16,11 +16,11 @@ export const TABLE_TEMPLATE = /* html */ `
 		<button class="card card--control card--reload card--run" title="Начать повторную раскладку на 4 слота" type="button">
 			Перевернуть колоду
 		</button>
-		<div class="card card--control card--empty card--work-1">Место для карты № 1</div>
-		<div class="card card--control card--empty card--work-2">Место для карты № 2</div>
-		<div class="card card--control card--empty card--work-3">Место для карты № 3</div>
-		<div class="card card--control card--empty card--work-4">Место для карты № 4</div>
-		<div class="card card--control card--empty card--work-5">Место для карты № 5</div>
+		<div class="card card--control card--empty card--work-1">Место для карты № 1</div>
+		<div class="card card--control card--empty card--work-2">Место для карты № 2</div>
+		<div class="card card--control card--empty card--work-3">Место для карты № 3</div>
+		<div class="card card--control card--empty card--work-4">Место для карты № 4</div>
+		<div class="card card--control card--empty card--work-5">Место для карты № 5</div>
 		<button class="card card--control card--menu table__rules-opener" title="Правила" type="button">Меню</button>
 	</div>
 `;
