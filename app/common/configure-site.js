@@ -10,7 +10,7 @@ setSiteConfig({
 	projectDescription: 'Карточная игра для настольных и мобильных браузеров',
 	projectTitle: 'Пасьянс «Колодец»',
 	version: {
-		CSS: 3,
+		CSS: 4,
 		JS: 2,
 	},
 	yandexMetrikaId: 99938263,

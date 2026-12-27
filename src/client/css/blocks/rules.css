@@ -75,7 +75,7 @@
 .rules__cookie-settings {
 	padding: 0;
 	margin-left: 0.5rem;
-	text-decoration: underline;
+	text-decoration-line: underline;
 	background: none;
 	border: none;
 }

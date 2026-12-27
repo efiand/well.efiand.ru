@@ -1,6 +1,6 @@
 {
 	"dependencies": {
-		"site-core": "github:efiand/site-core#1.14.1"
+		"site-core": "github:efiand/site-core#1.15.0"
 	},
 	"imports": {
 		"#client/*": "./src/client/*",
