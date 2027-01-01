@@ -26,7 +26,9 @@ CSS/JS инлайнятся в HTML (`createRenderInlinePageAssets` + `renderPag
 - Зависимость: `"site-core": "github:efiand/site-core#<tag>"` (локально — `file:../site-core`)
 - Импорты shared: `#core/common/*`, `#core/server/*`, `#core/client/*`, `#core/test-helpers/*`
 - `postinstall`: `site-core-postinstall` — junction `agents/site-core`, `.editorconfig`, `.vscode/*`, шрифты, pre-commit
+- Prod assets: `version.CSS|JS` в `app/common/configure-site.js` судит ядро — `test/project/asset-version.spec.js` (`registerAssetVersionTests`), основание двинуть — правка файлов ключа в рабочем дереве против HEAD или пин `site-core`. Инкремент здесь — отметка в реестре: CSS инлайнится в HTML, поэтому в выданной странице живёт только `?v=` из `version.JS` (внешние `/cookie-consent.js`, `/sw.js`)
 - CLI: `site-core-dev`, `site-core-lint`, `site-core-build-static-pages`
+- **Стражи конвенций** — `test/project/naming.spec.js` — `registerNamingTests({ verbs: ['evaluate', 'reveal'] })`, `test/styles/structure.spec.js` — `registerCssStructureTests()` (полный ядровый набор, включая `own-element`: игровая разметка ведёт элементы блоками, а не вложенными тегами). Глаголы ядровый список дополняются, а не заменяются: `evaluateDrop` судит, принимается ли сброшенная карта слотом, `revealRulesOnHash` раскрывает свёрнутую модалку правил по якорю (ядровое `[hidden] { display: none !important }` гасит `:target`); перенос карты в стол — `mountSlotCard`, для него `mount` в списке ядра есть. Слово, не называющее действие (`manage`), именем не становится. Фрагмент разметки держит суффикс `Template` (`privacyRevisionTemplate` в `rules.js`)
 
 ## Деплой
 

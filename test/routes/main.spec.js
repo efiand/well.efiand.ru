@@ -5,8 +5,8 @@ import { TABLE_TEMPLATE } from '#common/templates/table.js';
 import { createRouteParams } from '#core/test-helpers/route-params.js';
 import { mainRoute } from '#server/routes/main.js';
 
-describe('Routes/Main', () => {
-	test('Returns rules and table templates with yandex verification meta', async () => {
+describe('Маршруты/Главная', () => {
+	test('Отдаёт шаблоны правил и стола с meta-тегом верификации Яндекса', async () => {
 		const { page } = await mainRoute.GET(createRouteParams());
 
 		assert.strictEqual(page?.pageTemplate, `${RULES_TEMPLATE}${TABLE_TEMPLATE}`);

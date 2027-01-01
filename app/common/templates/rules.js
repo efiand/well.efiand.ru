@@ -2,7 +2,7 @@ import { getSiteConfig } from '#core/common/lib/site-config.js';
 import { renderCookieConsentSettingsControl } from '#core/common/templates/cookie-consent-settings-control.js';
 import { renderTimeTag } from '#core/common/templates/time.js';
 
-const privacyRevisionTag = renderTimeTag({ date: getSiteConfig().privacyRevisionDate });
+const privacyRevisionTemplate = renderTimeTag({ date: getSiteConfig().privacyRevisionDate });
 
 export const RULES_TEMPLATE = /* html */ `
 	<section class="rules" data-layout>
@@ -39,7 +39,7 @@ export const RULES_TEMPLATE = /* html */ `
 			<div class="rules__privacy content" id="privacy">
 				<h2 class="rules__title">Политика обработки персональных данных</h2>
 				<p class="rules__group">
-					<b>Дата публикации:</b> ${privacyRevisionTag}
+					<b>Дата публикации:</b> ${privacyRevisionTemplate}
 				</p>
 
 				<h3 class="rules__subtitle">1. Общие положения</h3>

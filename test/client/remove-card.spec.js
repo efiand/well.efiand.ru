@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Remove-card', () => {
+describe('Клиент/remove-card', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Removes card element from table', async () => {
+	test('Убирает элемент карты со стола', async () => {
 		const { removeCard } = await import('#client/modules/functions/remove-card.js');
 		const { tableElement } = await import('#client/modules/settings.js');
 

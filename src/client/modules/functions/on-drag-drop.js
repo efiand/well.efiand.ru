@@ -38,7 +38,9 @@ export function onDragDrop(event) {
 
 	const cardElement = /** @type {HTMLElement} */ (event.currentTarget);
 
-	const startCoordsBase = event instanceof TouchEvent ? event.changedTouches[0] : event;
+	// Тач узнаётся по `changedTouches`: глобального конструктора `TouchEvent` нет в браузерах без
+	// сенсорного ввода (десктопный Firefox), а `instanceof` на таком имени бросает `ReferenceError`
+	const startCoordsBase = 'changedTouches' in event ? event.changedTouches[0] : event;
 	const startCoords = new Coords(startCoordsBase.clientX, startCoordsBase.clientY);
 
 	const [dataCardType, dataCardIndex] = /** @type {string} */ (cardElement.getAttribute('data-card')).split('-');
@@ -60,7 +62,7 @@ export function onDragDrop(event) {
 	cardElement.classList.add('card--pulled');
 
 	// Добавление обработчиков перемещения мышью либо тачем
-	if (event instanceof TouchEvent && event.changedTouches.length > 0) {
+	if ('changedTouches' in event && event.changedTouches.length > 0) {
 		document.addEventListener('touchmove', onMove, { passive: false });
 		document.addEventListener('touchend', onUp, { passive: false });
 	} else {
@@ -72,7 +74,7 @@ export function onDragDrop(event) {
 	function onMove(moveEvent) {
 		moveEvent.preventDefault();
 
-		const coordBase = moveEvent instanceof TouchEvent ? moveEvent.changedTouches[0] : moveEvent;
+		const coordBase = 'changedTouches' in moveEvent ? moveEvent.changedTouches[0] : moveEvent;
 		const { clientX, clientY } = coordBase;
 
 		isAccepted = false;

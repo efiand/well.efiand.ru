@@ -16,8 +16,8 @@ function extractCookieConsentMarkup(html) {
 	const start = html.lastIndexOf('<div class="cookie-consent"');
 	const scriptEnd = html.indexOf('</script>', start);
 
-	assert.ok(start > -1, 'cookie-consent banner missing');
-	assert.ok(scriptEnd > -1, 'reveal script missing');
+	assert.ok(start > -1, 'баннер cookie-consent отсутствует в разметке');
+	assert.ok(scriptEnd > -1, 'reveal-скрипт отсутствует в разметке');
 
 	return html.slice(start, scriptEnd + '</script>'.length);
 }
@@ -32,7 +32,7 @@ async function runRevealScript(markup) {
 	new Function(source)();
 }
 
-describe('Client/cookie-consent-reload', () => {
+describe('Клиент/cookie-consent-reload', () => {
 	beforeEach(() => {
 		// reveal-скрипт читает <script src="…"> из разметки, но грузить его не нужно
 		setupDomFixture({
@@ -45,7 +45,7 @@ describe('Client/cookie-consent-reload', () => {
 
 	afterEach(teardownDomFixture);
 
-	test('repeat visit: reveal и initCookieConsent оставляют баннер скрытым при accepted', async () => {
+	test('повторный визит: reveal-скрипт и initCookieConsent оставляют баннер скрытым при согласии', async () => {
 		const html = await renderPage({ pageTemplate: '', pathname: '/' });
 		const markup = extractCookieConsentMarkup(html);
 
@@ -65,7 +65,7 @@ describe('Client/cookie-consent-reload', () => {
 		assert.ok(document.querySelector('.cookie-consent')?.hasAttribute('hidden'));
 	});
 
-	test('repeat visit: reveal и initCookieConsent оставляют баннер скрытым при rejected', async () => {
+	test('повторный визит: reveal-скрипт и initCookieConsent оставляют баннер скрытым при отказе', async () => {
 		const html = await renderPage({ pageTemplate: '', pathname: '/' });
 		const markup = extractCookieConsentMarkup(html);
 

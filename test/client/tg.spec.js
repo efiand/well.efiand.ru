@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Tg', () => {
-	test('Loads Telegram script when tg query param is present', async () => {
+describe('Клиент/tg', () => {
+	test('Загружает скрипт Telegram при параметре запроса tg', async () => {
 		setupDomFixture({ url: 'http://localhost/?tg=1' });
 
 		await import('#client/modules/tg.js');
@@ -12,7 +12,7 @@ describe('Client/Tg', () => {
 		assert.ok(scriptElement);
 	});
 
-	test('Does not load Telegram script without tg query param', async () => {
+	test('Не загружает скрипт Telegram без параметра запроса tg', async () => {
 		setupDomFixture({ url: 'http://localhost/' });
 
 		await import('#client/modules/tg.js');

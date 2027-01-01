@@ -1,4 +1,4 @@
-import { manageSlot } from '#client/modules/functions/manage-slot.js';
+import { mountSlotCard } from '#client/modules/functions/mount-slot-card.js';
 import { bindOnDragDrop, unbindOnDragDrop } from '#client/modules/functions/on-drag-drop.js';
 import { tableElement } from '#client/modules/settings.js';
 import { state } from '#client/modules/state.js';
@@ -28,6 +28,6 @@ export function onCurrentClick() {
 	let slotNumber = 0;
 	for (let i = count; i > nextRunClickIndex; i--) {
 		slotNumber++;
-		manageSlot(runCardElements, i, slotNumber);
+		mountSlotCard(runCardElements, i, slotNumber);
 	}
 }

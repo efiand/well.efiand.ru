@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Create-svg-element', () => {
+describe('Клиент/create-svg-element', () => {
 	before(() => {
 		setupDomFixture();
 	});
 
-	test('Creates SVG element with use reference to sprite symbol', async () => {
+	test('Создаёт SVG-элемент со ссылкой на символ спрайта', async () => {
 		const { createSvgElement } = await import('#client/modules/functions/create-svg-element.js');
 		const svgElement = createSvgElement('hearts-7');
 
@@ -15,7 +15,7 @@ describe('Client/Create-svg-element', () => {
 		assert.match(svgElement.innerHTML, /href="#hearts-7"/);
 	});
 
-	test('Adds title element when title is passed', async () => {
+	test('Добавляет элемент title, когда передан заголовок', async () => {
 		const { createSvgElement } = await import('#client/modules/functions/create-svg-element.js');
 		const svgElement = createSvgElement('hearts-7', 'Черви: 7');
 

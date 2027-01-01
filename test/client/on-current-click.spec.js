@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/On-current-click', () => {
+describe('Клиент/on-current-click', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Deals run cards into work slots', async () => {
+	test('Раздаёт карты серии в рабочие слоты', async () => {
 		const { onCurrentClick } = await import('#client/modules/functions/on-current-click.js');
 		const { tableElement } = await import('#client/modules/settings.js');
 		const { state } = await import('#client/modules/state.js');

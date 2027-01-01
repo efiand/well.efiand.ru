@@ -80,17 +80,6 @@
 	border: none;
 }
 
-@media (hover: hover) {
-	.rules__cookie-settings:hover {
-		color: var(--color-red);
-	}
-
-	.rules__cookie-settings:active {
-		opacity: 0.6;
-		transition-duration: 0.1s;
-	}
-}
-
 .rules__main,
 .rules__privacy {
 	scroll-margin-top: 4.5rem;
@@ -105,6 +94,17 @@
 .rules__privacy:target {
 	position: static;
 	transform: none;
+}
+
+@media (hover: hover) {
+	.rules__cookie-settings:hover {
+		color: var(--color-red);
+	}
+
+	.rules__cookie-settings:active {
+		opacity: 0.6;
+		transition-duration: 0.1s;
+	}
 }
 
 @media (min-width: 768px) {

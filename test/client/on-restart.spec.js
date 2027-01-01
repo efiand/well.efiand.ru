@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, describe, mock, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/On-restart', () => {
+describe('Клиент/on-restart', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
@@ -12,7 +12,7 @@ describe('Client/On-restart', () => {
 		mock.restoreAll();
 	});
 
-	test('Resets state and removes existing cards', async () => {
+	test('Сбрасывает состояние и убирает разыгранные карты', async () => {
 		const { onRestart } = await import('#client/modules/functions/on-restart.js');
 		const { reloadButtonElement, restartButtonElement, tableElement, winMessageElement } = await import(
 			'#client/modules/settings.js'

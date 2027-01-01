@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { evaluateDrop } from '#client/modules/functions/evaluate-drop.js';
 
-describe('Client/Evaluate-drop', () => {
-	test('Accepts ace on central slot with any-1 rule', () => {
+describe('Клиент/evaluate-drop', () => {
+	test('Принимает туза в центральном слоте по правилу any-1', () => {
 		const result = evaluateDrop({
 			acceptIndex: 1,
 			acceptType: 'any',
@@ -17,7 +17,7 @@ describe('Client/Evaluate-drop', () => {
 		assert.strictEqual(result.newDataAccept, 'hearts-2');
 	});
 
-	test('Rejects wrong value on acceptor slot', () => {
+	test('Отвергает чужую масть в слоте-приёмнике', () => {
 		const result = evaluateDrop({
 			acceptIndex: 5,
 			acceptType: 'clubs',
@@ -30,7 +30,7 @@ describe('Client/Evaluate-drop', () => {
 		assert.strictEqual(result.isAccepted, false);
 	});
 
-	test('Accepts descending sequence on corner slot', () => {
+	test('Принимает убывающую последовательность в угловом слоте', () => {
 		const result = evaluateDrop({
 			acceptIndex: 13,
 			acceptType: 'any',
@@ -44,7 +44,7 @@ describe('Client/Evaluate-drop', () => {
 		assert.strictEqual(result.newDataAccept, 'spades-12');
 	});
 
-	test('Blocks corner slot for suit already being collected elsewhere', () => {
+	test('Блокирует угол для масти, которая уже собирается в другом углу', () => {
 		const result = evaluateDrop({
 			acceptIndex: 13,
 			acceptType: 'any',
@@ -57,7 +57,7 @@ describe('Client/Evaluate-drop', () => {
 		assert.strictEqual(result.isAccepted, false);
 	});
 
-	test('Wraps corner sequence from ace to king', () => {
+	test('Замыкает угловую последовательность от туза до короля', () => {
 		const result = evaluateDrop({
 			acceptIndex: 1,
 			acceptType: 'diamonds',

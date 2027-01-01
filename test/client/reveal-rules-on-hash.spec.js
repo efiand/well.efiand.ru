@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Reveal-rules-on-hash', () => {
+describe('Клиент/reveal-rules-on-hash', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Reveals rules modal on #privacy hash', async () => {
+	test('Показывает окно правил по хешу #privacy', async () => {
 		const { revealRulesOnHash } = await import('#client/modules/functions/reveal-rules-on-hash.js');
 		const { rulesElement } = await import('#client/modules/settings.js');
 
@@ -20,7 +20,7 @@ describe('Client/Reveal-rules-on-hash', () => {
 		assert.strictEqual(rulesElement.hidden, false);
 	});
 
-	test('Reveals rules modal on #rules hash', async () => {
+	test('Показывает окно правил по хешу #rules', async () => {
 		const { revealRulesOnHash } = await import('#client/modules/functions/reveal-rules-on-hash.js');
 		const { rulesElement } = await import('#client/modules/settings.js');
 
@@ -32,7 +32,7 @@ describe('Client/Reveal-rules-on-hash', () => {
 		assert.strictEqual(rulesElement.hidden, false);
 	});
 
-	test('Keeps rules modal hidden for unrelated hash', async () => {
+	test('Держит окно правил скрытым для постороннего хеша', async () => {
 		const { revealRulesOnHash } = await import('#client/modules/functions/reveal-rules-on-hash.js');
 		const { rulesElement } = await import('#client/modules/settings.js');
 

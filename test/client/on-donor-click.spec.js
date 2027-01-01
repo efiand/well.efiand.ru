@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/On-donor-click', () => {
+describe('Клиент/on-donor-click', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Removes shirt class and enables dragging', async () => {
+	test('Снимает класс рубашки и разрешает перетаскивание', async () => {
 		const { onDonorClick } = await import('#client/modules/functions/on-donor-click.js');
 		const { tableElement } = await import('#client/modules/settings.js');
 

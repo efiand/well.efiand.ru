@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, describe, mock, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Create-deck', () => {
+describe('Клиент/create-deck', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
@@ -13,7 +13,7 @@ describe('Client/Create-deck', () => {
 		mock.restoreAll();
 	});
 
-	test('Creates 104 cards with donor piles and control run cards', async () => {
+	test('Создаёт 104 карты с колодами-донорами и контрольными картами серии', async () => {
 		const { createDeck } = await import('#client/modules/functions/create-deck.js');
 		const { tableElement } = await import('#client/modules/settings.js');
 

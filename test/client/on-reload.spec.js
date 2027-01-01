@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/On-reload', () => {
+describe('Клиент/on-reload', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Decrements slot count and restores run cards to shirt state', async () => {
+	test('Уменьшает счётчик слота и возвращает карты серии под рубашку', async () => {
 		const { onReload } = await import('#client/modules/functions/on-reload.js');
 		const { reloadButtonElement, tableElement } = await import('#client/modules/settings.js');
 		const { state } = await import('#client/modules/state.js');

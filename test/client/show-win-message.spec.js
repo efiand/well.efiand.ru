@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Show-win-message', () => {
+describe('Клиент/show-win-message', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Shows win message and opens rules modal', async () => {
+	test('Показывает сообщение о победе и открывает окно правил', async () => {
 		const { showWinMessage } = await import('#client/modules/functions/show-win-message.js');
 		const { onRulesOpen } = await import('#client/modules/functions/on-rules-open.js');
 		const { closeButtonElement, rulesElement, rulesOpenerElement, winMessageElement } = await import(

@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { loadClientModules, setupDomFixture } from '../_helpers/dom-fixture.js';
 
-describe('Client/Clear-shadows', () => {
+describe('Клиент/clear-shadows', () => {
 	before(async () => {
 		setupDomFixture();
 		await loadClientModules();
 	});
 
-	test('Removes acceptable class from all drop targets', async () => {
+	test('Снимает класс допуска со всех зон сброса', async () => {
 		const { clearShadows } = await import('#client/modules/functions/clear-shadows.js');
 		const { tableElement } = await import('#client/modules/settings.js');
 
